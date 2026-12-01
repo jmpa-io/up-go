@@ -14,7 +14,6 @@
 ```
 
 <a href="LICENSE" target="_blank"><img src="https://img.shields.io/github/license/jmpa-io/up-go.svg" alt="GitHub License"></a>
-[![CI/CD](https://github.com/jmpa-io/up-go/actions/workflows/cicd.yml/badge.svg)](https://github.com/jmpa-io/up-go/actions/workflows/cicd.yml)
 [![Codecov](https://codecov.io/github/jmpa-io/up-go/graph/badge.svg)](https://codecov.io/github/jmpa-io/up-go)
 [![Build status](https://badge.buildkite.com/bd5e5614c835c8d769cc98e5dee01d59b5e4c60d97d589f8a3.svg)](https://buildkite.com/jmpa-oss/up-go)
 
