@@ -1,5 +1,8 @@
 # Runs on the homelab Buildkite runner (queue k3s). Docs: jmpa-io/homelab docs/buildkite-pipelines.md.
 # NOTE: Buildkite substitutes $name when this file is uploaded, so shell variables are written $$name.
+env:
+  BUILDKITE_SHELL: "/bin/bash -e -c" # generated gha jobs need bash (Ubuntu sh lacks pipefail)
+
 steps:
   - label: ":go: vet and test"
     agents:
