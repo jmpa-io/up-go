@@ -2,21 +2,8 @@
 name: CI/CD
 on:
   push:
-    paths:
-    - '.github/workflows/cicd.yml'
-    - '**.go'
-    - 'bin/*'
-    - 'cf/**'
-    - 'cmd/**'
-    - 'templates/**'
-    - '**Dockerfile'
-    - 'Makefile*'
-    - '**/*.go'
-    - 'go.mod'
-    - 'go.sum'
+  pull_request:
   workflow_dispatch:
-  repository_dispatch:
-    types: [update-cicd]
 
 permissions:
   contents: read
@@ -24,16 +11,22 @@ permissions:
 jobs:
   lint:
     runs-on: ubuntu-latest
-    container: golang:1.26
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
       - name: Vet.
         run: go vet ./...
 
   test:
     runs-on: ubuntu-latest
-    container: golang:1.26
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
       - name: Test.
         run: go test -count=1 ./...
