@@ -10,7 +10,6 @@ permissions: {}
 jobs:
   lint:
     runs-on: ubuntu-latest
-    container: ghcr.io/jmpa-io/docker-go:gha
     steps:
       # No actions here on purpose: actions that read github.token cannot run on self-hosted Buildkite agents.
       - name: Checkout.
@@ -23,7 +22,6 @@ jobs:
 
   test:
     runs-on: ubuntu-latest
-    container: ghcr.io/jmpa-io/docker-go:gha
     steps:
       # No actions here on purpose: actions that read github.token cannot run on self-hosted Buildkite agents.
       - name: Checkout.
