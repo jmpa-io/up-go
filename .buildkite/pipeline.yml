@@ -39,4 +39,4 @@ steps:
                     curl -fsSL -o "$$d/buildkite-gha" https://github.com/buildkite/buildkite-gha/releases/download/v0.138.1/buildkite-gha_linux_x86_64
                     echo "7e4b80f53485b29c556997e6a7e93be4113d628b7e8daccecc882335b4f46e1f  $$d/buildkite-gha" | sha256sum -c -
                     chmod +x "$$d/buildkite-gha"
-                    "$$d/buildkite-gha" upload --runner-queue ubuntu-latest=k3s --runner-image ubuntu-latest=golang@sha256:dd1390438221f8eeb6ac8d2c298a22a55a7212a09d2e66bee100f6103e036d62 .github/workflows/cicd.yml
+                    "$$d/buildkite-gha" upload --runner-queue ubuntu-latest=k3s --runner-image ubuntu-latest=docker.io/library/golang@sha256:dd1390438221f8eeb6ac8d2c298a22a55a7212a09d2e66bee100f6103e036d62 .github/workflows/cicd.yml
